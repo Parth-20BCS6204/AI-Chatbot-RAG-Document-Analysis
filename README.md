@@ -1,5 +1,12 @@
 # RAG Studio
 
+# Demo Videos
+
+🎥 [Watch Demo Video 1](https://drive.google.com/file/d/1vdDLzr-WcBSZAtplhgRAT7CUqOd9_saH/view)
+
+🎥 [Watch Demo Video 2](https://drive.google.com/file/d/12IF9-x9Ke840Xlxe-VRpb03et4Fw5Dfg/view)
+
+
 A modern RAG app with:
 
 - Frontend: Next.js 14 + Tailwind + Framer Motion
