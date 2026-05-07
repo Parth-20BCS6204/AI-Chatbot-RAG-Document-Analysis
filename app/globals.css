@@ -1,0 +1,159 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: dark;
+    --font-heading: "Satoshi", "Avenir Next", "Segoe UI", sans-serif;
+    --font-body: "IBM Plex Sans", "Inter", "Segoe UI", sans-serif;
+  }
+
+  * {
+    @apply border-line;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background:
+      radial-gradient(circle at 12% 0%, rgba(14, 165, 233, 0.16), transparent 24%),
+      radial-gradient(circle at 88% 12%, rgba(99, 102, 241, 0.12), transparent 22%),
+      radial-gradient(circle at bottom left, rgba(15, 23, 42, 0.72), transparent 32%),
+      linear-gradient(180deg, rgba(24, 24, 27, 0.2), rgba(9, 9, 11, 0)),
+      #09090b;
+    font-family: var(--font-body), sans-serif;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-heading), sans-serif;
+    letter-spacing: -0.04em;
+  }
+
+  ::selection {
+    background: rgba(56, 189, 248, 0.3);
+    color: #f8fafc;
+  }
+}
+
+@layer components {
+  .panel {
+    @apply rounded-3xl border border-white/10 bg-white/[0.055] backdrop-blur-xl shadow-ambient;
+  }
+
+  .panel-soft {
+    @apply rounded-2xl border border-white/10 bg-zinc-950/75;
+  }
+
+  .panel-float {
+    @apply rounded-[30px] border border-white/10 bg-gradient-to-b from-white/[0.08] to-white/[0.03] backdrop-blur-2xl shadow-ambient;
+  }
+
+  .grid-noise {
+    background-image:
+      linear-gradient(rgba(255,255,255,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.04) 1px, transparent 1px);
+    background-size: 24px 24px;
+    background-position: center center;
+  }
+
+  .chip {
+    @apply inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.06] px-3 py-1.5 text-xs text-zinc-300;
+  }
+
+  .stat-card {
+    @apply panel-soft relative overflow-hidden px-4 py-4;
+  }
+
+  .stat-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(255,255,255,0.09), transparent 48%);
+    pointer-events: none;
+  }
+
+  .eyebrow {
+    @apply text-[11px] font-medium uppercase tracking-[0.28em] text-zinc-500;
+  }
+
+  .prose-chat {
+    @apply max-w-none text-sm leading-7 text-zinc-200;
+  }
+
+  .prose-chat h1,
+  .prose-chat h2,
+  .prose-chat h3,
+  .prose-chat h4 {
+    @apply mt-5 text-white;
+  }
+
+  .prose-chat p,
+  .prose-chat ul,
+  .prose-chat ol,
+  .prose-chat pre,
+  .prose-chat blockquote {
+    @apply my-3;
+  }
+
+  .prose-chat ul,
+  .prose-chat ol {
+    @apply pl-5;
+  }
+
+  .prose-chat ul {
+    list-style: disc;
+  }
+
+  .prose-chat ol {
+    list-style: decimal;
+  }
+
+  .prose-chat a {
+    @apply text-sky-300 underline-offset-4 hover:underline;
+  }
+
+  .prose-chat strong {
+    @apply font-semibold text-white;
+  }
+
+  .prose-chat code {
+    @apply rounded bg-white/10 px-1 py-0.5 text-[0.95em] text-zinc-100;
+  }
+
+  .prose-chat pre {
+    @apply overflow-x-auto rounded-2xl border border-white/10 bg-black/40 p-4 text-zinc-100;
+  }
+
+  .prose-chat pre code {
+    @apply bg-transparent p-0;
+  }
+}
+
+@layer utilities {
+  .mask-fade-bottom {
+    mask-image: linear-gradient(to bottom, black 88%, transparent 100%);
+  }
+
+  .scrollbar-subtle::-webkit-scrollbar {
+    width: 10px;
+  }
+
+  .scrollbar-subtle::-webkit-scrollbar-thumb {
+    background: rgba(161, 161, 170, 0.25);
+    border-radius: 9999px;
+    border: 2px solid transparent;
+    background-clip: padding-box;
+  }
+
+  .text-balance {
+    text-wrap: balance;
+  }
+}
